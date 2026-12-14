@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SizeMatch | One size, every brand</title>
+  <meta name="description" content="Enter your measurement once and see your clothing and shoe size at Max, Zudio, Zara, Gucci and Prada.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- STEP 1: Hero banner with a measuring-tape strip -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Your size changes with every brand.<br>Now you only need one number.</h1>
+      <p>A Medium at Max can be an XL at Zudio. Enter your measurement once and see what to pick at each brand.</p>
+    </div>
+    <div class="tape" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- STEP 2: The form -->
+    <section class="panel">
+      <div class="seg" id="kind" role="group" aria-label="What are you buying?">
+        <button type="button" data-v="clothing" aria-pressed="true">Clothes</button>
+        <button type="button" data-v="shoes" aria-pressed="false">Shoes</button>
+      </div>
+
+      <div class="seg" id="who" role="group" aria-label="For whom?">
+        <button type="button" data-v="men" aria-pressed="true">Men</button>
+        <button type="button" data-v="women" aria-pressed="false">Women</button>
+        <button type="button" data-v="kids" aria-pressed="false">Kids</button>
+      </div>
+
+      <label for="val" id="lab">Chest measurement</label>
+      <p class="hint" id="hint"></p>
+      <div class="row">
+        <input id="val" type="number" inputmode="decimal" min="0" step="0.1">
+        <select id="unit" aria-label="Unit">
+          <option value="cm">cm</option>
+          <option value="in">inches</option>
+        </select>
+      </div>
+      <button class="go" id="go" type="button">Find my size</button>
+    </section>
+
+    <!-- STEP 3: Results are drawn here by script.js -->
+    <section id="out" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p>Sizes are approximate and based on how each brand typically fits. Always check the brand's own size chart before buying.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
